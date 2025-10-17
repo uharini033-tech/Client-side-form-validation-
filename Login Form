@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesthetic Login Form</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #C3E8FF 0%, #FFD6FF 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 25px;
+      border-radius: 15px;
+      width: 300px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    h2 {
+      color: #6C63FF;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #6C63FF;
+      box-shadow: 0 0 5px #6C63FF;
+    }
+
+    small {
+      color: #ff4b5c;
+      font-size: 12px;
+      display: none;
+    }
+
+    button {
+      background: linear-gradient(90deg, #6C63FF 0%, #B983FF 100%);
+      color: white;
+      border: none;
+      width: 90%;
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    p {
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    a {
+      color: #6C63FF;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="email" id="email" placeholder="Email Address">
+      <small id="emailError">❗ Enter valid email</small>
+
+      <input type="password" id="password" placeholder="Password">
+      <small id="passError">❗ Enter password</small>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p>New here? <a href="#">Register Now</a></p>
+  </div>
+
+  <script>
+    const email = document.getElementById("email");
+    const pass = document.getElementById("password");
+
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      let valid = true;
+      document.querySelectorAll("small").forEach(s => s.style.display = "none");
+
+      const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!pattern.test(email.value)) {
+        document.getElementById("emailError").style.display = "block";
+        valid = false;
+      }
+
+      if (pass.value.trim() === "") {
+        document.getElementById("passError").style.display = "block";
+        valid = false;
+      }
+
+      if (valid) alert("✅ Login Successful!");
+    });
+  </script>
+
+</body>
+</html>
