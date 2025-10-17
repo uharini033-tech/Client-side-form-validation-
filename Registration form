@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aesthetic Registration Form</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-box {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 300px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      color: #ff6ec4;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border: 1.5px solid #ddd;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #ff6ec4;
+      box-shadow: 0 0 5px #ff6ec4;
+    }
+
+    small {
+      color: #ff4b5c;
+      font-size: 12px;
+      display: none;
+    }
+
+    button {
+      background: linear-gradient(90deg, #ff6ec4 0%, #7873f5 100%);
+      color: white;
+      border: none;
+      width: 90%;
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-box">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Full Name">
+      <small id="nameError">❗ Enter your name</small>
+
+      <input type="email" id="email" placeholder="Email Address">
+      <small id="emailError">❗ Enter a valid email</small>
+
+      <input type="password" id="password" placeholder="Password">
+      <small id="passError">❗ Minimum 8 characters</small>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <script>
+    const name = document.getElementById("name");
+    const email = document.getElementById("email");
+    const pass = document.getElementById("password");
+
+    document.getElementById("registerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      let valid = true;
+      document.querySelectorAll("small").forEach(s => s.style.display = "none");
+
+      if (name.value.trim() === "") {
+        document.getElementById("nameError").style.display = "block";
+        valid = false;
+      }
+
+      const pattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!pattern.test(email.value)) {
+        document.getElementById("emailError").style.display = "block";
+        valid = false;
+      }
+
+      if (pass.value.length < 8) {
+        document.getElementById("passError").style.display = "block";
+        valid = false;
+      }
+
+      if (valid) alert("🎉 Registration Successful!");
+    });
+  </script>
+
+</body>
+</html>
